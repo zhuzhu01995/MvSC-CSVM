@@ -3,7 +3,7 @@ import sys
 sys.path.append('..')
 from gpu_utils import xp
 import numpy as np
-
+import scipy.sparse as sp   # ← 新增：用于检测稀疏矩阵
 
 def normalize_data(X):
     """
@@ -15,6 +15,10 @@ def normalize_data(X):
     Returns:
         ProcessData: Normalized data (same type as input).
     """
+    # ← 新增：稀疏矩阵先在CPU上转稠密，再走原有流程
+    if sp.issparse(X):
+        X = X.toarray()
+    
     # Detect input type
     is_numpy = isinstance(X, np.ndarray)
 
