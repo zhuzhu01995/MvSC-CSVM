@@ -21,6 +21,10 @@ def contingency(Mem1, Mem2):
     if len(Mem1) != len(Mem2):
         raise ValueError('Contingency: Vectors must have the same length')
 
+    #针对gt从0开始编号的补充
+    Mem1 = np.unique(Mem1, return_inverse=True)[1] + 1
+    Mem2 = np.unique(Mem2, return_inverse=True)[1] + 1
+
     Cont = np.zeros((int(np.max(Mem1)), int(np.max(Mem2))))
 
     for i in range(len(Mem1)):
