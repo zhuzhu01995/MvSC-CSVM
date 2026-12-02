@@ -31,7 +31,7 @@ def alg_scvm_msc(X, cls_num, gt, opts=None):
     K = len(X_gpu)  # Number of views
 
     # Default parameters
-    maxIter = 200
+    maxIter = 60            # 200
     epsilon = 1e-7
     lambda_val = 0.2
     gamma = 0.001           # Hyperparameter (tune as needed)
